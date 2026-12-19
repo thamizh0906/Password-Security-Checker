@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Cybersecurity Password Checker</title>
+<style>
+body {
+    background: #101827;
+    color: white;
+    font-family: Arial;
+    text-align: center;
+    padding: 60px 15px;
+}
+.container {
+    background: #1e293b;
+    padding: 35px;
+    border-radius: 15px;
+    max-width: 400px;
+    margin: auto;
+}
+h1 {
+    color: #38bdf8;
+}
+input {
+    padding: 13px;
+    width: 85%;
+    border-radius: 8px;
+    border: none;
+    margin: 15px 0;
+}
+button {
+    padding: 13px 25px;
+    background: #0284c7;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+}
+button:hover {
+    background: #0369a1;
+}
+#result {
+    margin-top: 20px;
+    font-size: 20px;
+}
+</style>
+</head>
+
+<body>
+<div class="container">
+<h1>Password Security Checker</h1>
+<p>Check your password strength</p>
+
+<input type="password" id="password"
+placeholder="Enter your password">
+
+<br>
+<button onclick="checkPassword()">Check Password</button>
+
+<h3 id="result"></h3>
+</div>
+
+<script>
+function checkPassword() {
+    let p = document.getElementById("password").value;
+    let result = document.getElementById("result");
+
+    if (p.length === 0) {
+        result.innerHTML = "Please enter a password";
+    }
+    else {
+        let score = 0;
+
+        if (p.length >= 8) score++;
+        if (/[A-Z]/.test(p)) score++;
+        if (/[a-z]/.test(p)) score++;
+        if (/[0-9]/.test(p)) score++;
+        if (/[^A-Za-z0-9]/.test(p)) score++;
+
+        if (score <= 2) {
+            result.innerHTML = "Weak Password";
+        }
+        else if (score <= 4) {
+            result.innerHTML = "Medium Password";
+        }
+        else {
+            result.innerHTML = "Strong Password";
+        }
+    }
+}
+</script>
+</body>
+</html>
